@@ -1,0 +1,57 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Préstamos - Admin</title>
+    <style>
+        body { font-family: Arial; background: #f5f6fa; color: #333; }
+        .container { width: 95%; max-width: 700px; margin: 40px auto; padding: 20px; background: white; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        h1, h2 { text-align: center; color: #192a56; }
+        form { display: flex; gap: 10px; justify-content: center; margin-bottom: 20px; }
+        input[type="date"] { padding: 5px; border-radius: 5px; border: 1px solid #ccc; }
+        button { padding: 5px 10px; background: #40739e; color: white; border: none; border-radius: 5px; cursor: pointer; }
+        button:hover { background: #273c75; }
+        ul { list-style: none; padding: 0; }
+        li { background: #dcdde1; margin: 5px 0; padding: 10px; border-radius: 5px; }
+        form.finalizar { display: inline; }
+        a { text-decoration: none; color: #40739e; }
+        a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Préstamos - Administrador</h1>
+        <a href="{% url 'dashboard' %}">Volver al Dashboard</a>
+        <hr>
+
+        <form method="get">
+            <label>Fecha inicio: <input type="date" name="fecha_inicio"></label>
+            <label>Fecha fin: <input type="date" name="fecha_fin"></label>
+            <button type="submit">Buscar préstamos</button>
+        </form>
+
+        <h2>Usuarios con préstamos activos</h2>
+        {% if prestamos %}
+            <ul>
+                {% for cedula, info in prestamos.items %}
+                    <li>
+                        {{ info.usuario }} - Préstamos:
+                        <ul>
+                            {% for prestamo in info.prestamos %}
+                                <li>{{ prestamo }}</li>
+                            {% endfor %}
+                        </ul>
+                        <form method="post" action="{% url 'finalizar_prestamo' cedula %}" class="finalizar">
+                            {% csrf_token %}
+                            <button type="submit">Finalizar préstamo</button>
+                        </form>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>No hay préstamos activos en este rango.</p>
+        {% endif %}
+    </div>
+</body>
+</html>

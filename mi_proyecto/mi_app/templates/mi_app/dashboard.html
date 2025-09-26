@@ -1,0 +1,32 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <style>
+        body { font-family: Arial; background: #f5f5f5; color: #333; }
+        h1, h2 { text-align: center; color: #192a56; }
+        .container { width: 90%; max-width: 600px; margin: 40px auto; padding: 20px; background: white; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        a { color: #40739e; text-decoration: none; margin-right: 10px; }
+        a:hover { text-decoration: underline; }
+        button { padding: 10px; background: #40739e; color: white; border: none; border-radius: 5px; cursor: pointer; }
+        button:hover { background: #273c75; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Dashboard</h1>
+        <p>Usuario: {{ usuario_nombre }}</p>
+        <p>Rol: {{ usuario_rol }}</p>
+        <a href="{% url 'logout' %}">Cerrar sesión</a>
+
+        {% if usuario_rol == 'ADMIN' %}
+            <h2>Opciones de Administrador</h2>
+            <a href="{% url 'prestamos' %}">Ver préstamos</a>
+        {% elif usuario_rol == 'USUARIO' %}
+            <h2>Opciones de Usuario</h2>
+            <a href="{% url 'prestamos' %}">Registrar préstamo</a>
+        {% endif %}
+    </div>
+</body>
+</html>
